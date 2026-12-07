@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fine Cup Club · İşçi</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b1309">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9ad7c;--bg:#1b1309;--card:#251a0f;--card2:#2e2015;--ink:#f3edd8;--ink2:#e0d5b8;--mute:#a8957a;--line:#3a2b1c;--on:#1b1309;--ok:#a9bd78;--bad:#e8957f;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:'Geist',system-ui,sans-serif;font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;min-height:100svh}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;height:52px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--gold)}
+.brand svg{width:38px;height:38px}
+.brand b{font-family:var(--serif);font-weight:600;font-size:21px;letter-spacing:.02em}
+.brand small{display:block;font-size:12px;color:var(--mute)}
+.out{height:36px;padding:0 12px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);font-size:13px}
+h1{font-family:var(--serif);font-weight:600;font-size:32px;margin-top:26px}
+.lead{color:var(--mute);margin-top:6px}
+.pin{display:flex;gap:8px;margin-top:18px}
+.pin input{flex:1;min-width:0;height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:0 16px;font-size:22px;letter-spacing:.3em;text-align:center}
+.pin input:focus,.find input:focus{outline:none;border-color:var(--gold)}
+.btn{height:56px;padding:0 20px;border-radius:14px;background:var(--gold);color:var(--on);font-weight:600;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.45}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.wide{width:100%}
+.msg{min-height:22px;margin-top:10px;font-size:14px;color:var(--bad)}
+.scan{position:relative;margin-top:16px;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:1}
+.scan video{width:100%;height:100%;object-fit:cover;display:block}
+.scan .fr{position:absolute;inset:16%;border-radius:20px;box-shadow:0 0 0 999px rgba(8,5,3,.45),inset 0 0 0 2px var(--gold)}
+.scan .ln{position:absolute;left:18%;right:18%;height:2px;top:20%;background:var(--gold);opacity:.8;animation:sweep 1.8s ease-in-out infinite alternate}
+@keyframes sweep{to{top:78%}}
+.scan .st{position:absolute;left:0;right:0;bottom:14px;padding:0 16px;text-align:center;font-size:13.5px;color:#f4ead6;text-shadow:0 1px 4px #000}
+.idle{display:grid;place-items:center;gap:12px;margin-top:16px;padding:34px 16px;border-radius:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-align:center;color:var(--mute)}
+.idle svg{width:56px;height:56px;color:var(--gold)}
+.find{display:flex;gap:8px;margin-top:12px}
+.find input{flex:1;min-width:0;height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
+.find .btn{height:50px}
+.cust{margin-top:16px;border-radius:24px;padding:18px;background:radial-gradient(circle at 85% 0%,rgba(143,160,94,.22),transparent 55%),linear-gradient(150deg,#2e2015,#1b1309 60%,#251a0f);box-shadow:inset 0 0 0 1px rgba(201,173,124,.5)}
+.cust .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cust .nm{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.1}
+.cust .meta{color:var(--mute);font-size:13px;margin-top:4px;font-variant-numeric:tabular-nums}
+.cust .x{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);font-size:18px;flex:0 0 auto}
+.dots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:16px}
+.dots i{aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(201,173,124,.45);transition:background .4s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.dots i.on{background:var(--gold);box-shadow:none}
+.dots i.pop{transform:scale(1.25)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;text-align:center}
+.nums div{padding:10px 4px;border-radius:14px;background:rgba(0,0,0,.25)}
+.nums b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.nums small{font-size:12px;color:var(--mute)}
+.nums .g b{color:var(--gold)}
+.qty{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.qty span{color:var(--ink2)}
+.step{display:flex;align-items:center;border-radius:999px;background:var(--card2)}
+.step button{width:48px;height:48px;border-radius:50%;font-size:22px;color:var(--gold)}
+.step b{min-width:30px;text-align:center;font-size:18px;font-variant-numeric:tabular-nums}
+.acts{display:grid;gap:8px;margin-top:12px}
+.gift{background:#a9bd78}
+.undo{margin-top:10px;font-size:13.5px;color:var(--mute);text-decoration:underline}
+.ok{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(127,199,154,.12);color:var(--ok);font-weight:600;font-size:14.5px}
+.ev{margin-top:14px;font-size:13px;color:var(--mute)}
+.ev div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.ev b{color:var(--ink2);font-weight:500}
+h2{font-family:var(--serif);font-weight:600;font-size:22px;margin-top:28px;display:flex;justify-content:space-between;align-items:baseline}
+h2 small{font-family:'Geist',sans-serif;font-size:13px;color:var(--mute)}
+.log div{display:grid;grid-template-columns:52px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.log span:first-child{color:var(--mute);font-variant-numeric:tabular-nums}
+.log em{font-style:normal;color:var(--gold);font-weight:600}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="brand"><svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="100" cy="100" r="96" stroke="currentColor" stroke-width="1.2"/>
+  <circle cx="100" cy="100" r="84" stroke="currentColor" stroke-width="0.6"/>
+
+  <defs>
+    <path id="fc-top" d="M 22 100 A 78 78 0 0 1 178 100"/>
+    <path id="fc-bot" d="M 26 110 A 78 78 0 0 0 174 110"/>
+  </defs>
+
+  <text fill="currentColor" font-family="Georgia, serif" font-size="10.5" letter-spacing="5" font-weight="400">
+    <textPath href="#fc-top" startOffset="50%" text-anchor="middle">FINE CUP</textPath>
+  </text>
+  <text fill="currentColor" font-family="Georgia, serif" font-size="8.5" letter-spacing="3.5" font-weight="400">
+    <textPath href="#fc-bot" startOffset="50%" text-anchor="middle">NATURAL COFFEE</textPath>
+  </text>
+
+  <!-- Dots left and right -->
+  <circle cx="16" cy="100" r="2.5" fill="currentColor"/>
+  <circle cx="184" cy="100" r="2.5" fill="currentColor"/>
+
+  <!-- Coffee plant stem -->
+  <path d="M100 148 L100 72" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Branches -->
+  <path d="M100 128 Q90 122 78 118" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+  <path d="M100 128 Q110 122 122 118" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+  <path d="M100 112 Q89 106 76 102" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+  <path d="M100 112 Q111 106 124 102" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+  <path d="M100 96 Q91 90 82 87" stroke="currentColor" stroke-width="1" stroke-linecap="round" fill="none"/>
+  <path d="M100 96 Q109 90 118 87" stroke="currentColor" stroke-width="1" stroke-linecap="round" fill="none"/>
+
+  <!-- Leaves -->
+  <ellipse cx="72" cy="115" rx="9" ry="4.5" fill="currentColor" transform="rotate(-35 72 115)" opacity="0.85"/>
+  <ellipse cx="128" cy="115" rx="9" ry="4.5" fill="currentColor" transform="rotate(35 128 115)" opacity="0.85"/>
+  <ellipse cx="69" cy="99" rx="8" ry="4" fill="currentColor" transform="rotate(-30 69 99)" opacity="0.85"/>
+  <ellipse cx="131" cy="99" rx="8" ry="4" fill="currentColor" transform="rotate(30 131 99)" opacity="0.85"/>
+  <ellipse cx="78" cy="84" rx="7" ry="3.5" fill="currentColor" transform="rotate(-25 78 84)" opacity="0.85"/>
+  <ellipse cx="122" cy="84" rx="7" ry="3.5" fill="currentColor" transform="rotate(25 122 84)" opacity="0.85"/>
+
+  <!-- Coffee cherries -->
+  <circle cx="78" cy="118" r="4" fill="currentColor"/>
+  <circle cx="122" cy="118" r="4" fill="currentColor"/>
+  <circle cx="74" cy="102" r="3.5" fill="currentColor"/>
+  <circle cx="126" cy="102" r="3.5" fill="currentColor"/>
+  <circle cx="80" cy="87" r="3" fill="currentColor"/>
+  <circle cx="120" cy="87" r="3" fill="currentColor"/>
+
+  <!-- Top cherry cluster -->
+  <circle cx="96" cy="72" r="3.5" fill="currentColor"/>
+  <circle cx="104" cy="72" r="3.5" fill="currentColor"/>
+  <circle cx="100" cy="68" r="3" fill="currentColor"/>
+</svg><span><b>Fine Cup Club</b><small>İşçi səhifəsi</small></span></div><button class="out hide" id="out">Çıxış</button></header>
+
+  <section id="login">
+    <h1>İşçi girişi</h1>
+    <p class="lead">Möhür vurmaq üçün PIN-i yazın.</p>
+    <form class="pin" id="pinf"><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••" aria-label="PIN"><button class="btn">Daxil ol</button></form>
+    <p class="msg" id="pmsg" role="alert"></p>
+  </section>
+
+  <section id="main" class="hide">
+    <div id="idle" class="idle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 12h10"/></svg><span>Müştərinin Fine Cup Club QR-ını oxudun və ya WhatsApp sifarişindəki kart kodunu aşağıya yazın</span><button class="btn" id="scanb">QR oxut</button></div>
+    <div id="scan" class="scan hide"><video id="vid" playsinline muted></video><div class="fr"></div><div class="ln"></div><div class="st" id="sst">QR-ı çərçivəyə gətirin</div></div>
+    <form class="find" id="findf"><input id="fq" inputmode="numeric" autocomplete="off" placeholder="Kart kodu (FC…) və ya telefon" aria-label="Kart kodu və ya telefon"><button class="btn ghost">Tap</button></form>
+    <p class="msg" id="fmsg" role="alert"></p>
+    <div id="cust"></div>
+    <h2>Son 24 saat <small id="cnt"></small></h2>
+    <div class="log" id="log"></div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
+<script>
+const $ = s => document.querySelector(s), N = 6;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tm = t => new Date(t).toLocaleTimeString('az', { hour: '2-digit', minute: '2-digit' });
+const dt = t => new Date(t).toLocaleString('az', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+let tok = ''; try { tok = sessionStorage.getItem('fc_staff') || ''; } catch(e) {}
+const api = (p, body) => fetch('/api/' + p, { method: body ? 'POST' : 'GET', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + tok }, body: body ? JSON.stringify(body) : undefined })
+  .then(r => r.json().then(d => { if (r.status === 401 && p !== 'staff/login') logout(); return r.ok ? d : Promise.reject(d); }), () => Promise.reject({ error: 'net' }));
+const ERR = { notfound: 'Kart tapılmadı', net: 'İnternet bağlantısı yoxdur', nogift: 'Hədiyyə yoxdur', toolate: 'Geri almaq yalnız 15 dəqiqə ərzində olur', used: 'Möhürlər artıq hədiyyəyə xərclənib', server: 'Server xətası, yenidən yoxlayın' };
+function show(on){ $('#login').classList.toggle('hide', on); $('#main').classList.toggle('hide', !on); $('#out').classList.toggle('hide', !on); if (on) loadLog(); }
+function logout(){ tok = ''; try { sessionStorage.removeItem('fc_staff'); } catch(e) {} stopScan(); show(false); }
+$('#out').onclick = logout;
+$('#pinf').onsubmit = async e => { e.preventDefault(); $('#pmsg').textContent = '';
+  try { const d = await api('staff/login', { pin: $('#pin').value }); tok = d.token; try { sessionStorage.setItem('fc_staff', tok); } catch(e) {} $('#pin').value = ''; show(true); }
+  catch(er) { $('#pmsg').textContent = er.error === 'locked' ? `Çox səhv cəhd. ${er.wait} dəqiqə gözləyin.` : er.error === 'pin' ? 'PIN yanlışdır' : (ERR[er.error] || 'Alınmadı'); } };
+
+/* ---------- QR oxuyucu: əvvəl brauzerin öz BarcodeDetector-u, yoxdursa jsQR ---------- */
+let stream = null, raf = 0, det = null, cv = null;
+async function startScan(){
+  $('#fmsg').textContent = '';
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }); }
+  catch(e) { $('#fmsg').textContent = 'Kameraya icazə verilmədi. Kodu aşağıya yazın.'; return; }
+  const v = $('#vid'); v.srcObject = stream; await v.play();
+  $('#idle').classList.add('hide'); $('#scan').classList.remove('hide');
+  if ('BarcodeDetector' in window) { try { det = new BarcodeDetector({ formats: ['qr_code'] }); } catch(e) { det = null; } }
+  cv = cv || document.createElement('canvas');
+  const tick = async () => {
+    if (!stream) return;
+    let txt = null;
+    try {
+      if (det) { const r = await det.detect(v); if (r[0]) txt = r[0].rawValue; }
+      else if (window.jsQR && v.videoWidth) { const w = 480, h = Math.round(v.videoHeight * w / v.videoWidth); cv.width = w; cv.height = h; const c = cv.getContext('2d', { willReadFrequently: true }); c.drawImage(v, 0, 0, w, h); const r = jsQR(c.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' }); if (r) txt = r.data; }
+    } catch(e) {}
+    if (txt && /FINECUP:FC\d{8}/i.test(txt)) { if (navigator.vibrate) navigator.vibrate(60); stopScan(); find(txt.match(/FC\d{8}/i)[0]); return; }
+    if (txt) $('#sst').textContent = 'Bu Fine Cup Club QR-ı deyil';
+    raf = setTimeout(tick, 160);
+  };
+  tick();
+}
+function stopScan(){ clearTimeout(raf); if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; $('#scan').classList.add('hide'); $('#idle').classList.remove('hide'); $('#sst').textContent = 'QR-ı çərçivəyə gətirin'; }
+$('#scanb').onclick = startScan;
+$('#scan').onclick = stopScan;
+$('#findf').onsubmit = e => { e.preventDefault(); const q = $('#fq').value.trim(); if (q) find(q); };
+
+/* ---------- müştəri kartı ---------- */
+let cur = null, qty = 1, last = '';
+async function find(q){
+  $('#fmsg').textContent = ''; $('#cust').innerHTML = '';
+  try { cur = await api('staff/card?q=' + encodeURIComponent(q)); qty = 1; last = ''; render(); $('#fq').value = ''; }
+  catch(er) { $('#fmsg').textContent = ERR[er.error] || 'Alınmadı'; }
+}
+const KIND = { join: 'Kart yaradıldı', stamp: 'möhür', redeem: 'Hədiyyə verildi', undo: 'möhür geri alındı' };
+function render(pop){
+  const c = cur; if (!c) { $('#cust').innerHTML = ''; return; }
+  $('#cust').innerHTML = `<div class="cust"><div class="top"><div><div class="nm">${esc(c.name)}</div><div class="meta">${c.id.replace(/^FC(\d{4})(\d{4})$/, 'FC $1 $2')} · ${esc(c.tel)}</div></div><button class="x" id="cx" aria-label="Bağla">×</button></div>
+    <div class="dots">${Array.from({ length: N }, (_, k) => `<i class="${k < c.stamps ? 'on' : ''}${pop && pop.includes(k) ? ' pop' : ''}"></i>`).join('')}</div>
+    <div class="nums"><div><b>${c.stamps}/${N}</b><small>möhür</small></div><div class="g"><b>${c.rewards}</b><small>hədiyyə var</small></div><div><b>${c.total}</b><small>cəmi sifariş</small></div></div>
+    <div class="qty"><span>Neçə sifariş?</span><div class="step"><button id="qm" aria-label="−">−</button><b id="qv">${qty}</b><button id="qp" aria-label="+">+</button></div></div>
+    <div class="acts"><button class="btn wide" id="stamp">+${qty} möhür vur</button>${c.rewards ? `<button class="btn wide gift" id="redeem">Hədiyyəni ver (${c.rewards})</button>` : ''}</div>
+    ${last ? `<div class="ok">${last}</div><button class="undo" id="undo">Səhvdir, son möhürü geri al</button>` : ''}
+    <div class="ev">${(c.events || []).map(e => `<div><b>${e.kind === 'stamp' ? '+' + e.n + ' ' + KIND.stamp : e.kind === 'undo' ? '−' + e.n + ' ' + KIND.undo : KIND[e.kind] || e.kind}</b><span>${dt(e.at)}</span></div>`).join('')}</div></div>`;
+  $('#cx').onclick = () => { cur = null; render(); };
+  $('#qm').onclick = () => { qty = Math.max(1, qty - 1); render(); };
+  $('#qp').onclick = () => { qty = Math.min(5, qty + 1); render(); };
+  $('#stamp').onclick = async e => { e.target.disabled = true; const before = cur.stamps;
+    try { const d = await api('staff/stamp', { id: cur.id, n: qty }); const ev = cur.events; cur = { ...d, events: [{ kind: 'stamp', n: qty, at: new Date().toISOString() }, ...(ev || [])].slice(0, 8) };
+      last = `+${qty} möhür vuruldu` + (d.earned ? ` · ${d.earned} hədiyyə qazandı` : '');
+      const pop = d.earned ? Array.from({ length: d.stamps }, (_, k) => k) : Array.from({ length: d.stamps - before }, (_, k) => before + k); qty = 1; render(pop); loadLog(); }
+    catch(er) { e.target.disabled = false; $('#fmsg').textContent = ERR[er.error] || 'Alınmadı'; } };
+  const rd = $('#redeem'); if (rd) rd.onclick = async e => { e.target.disabled = true;
+    try { const d = await api('staff/redeem', { id: cur.id }); cur = { ...d, events: [{ kind: 'redeem', n: 1, at: new Date().toISOString() }, ...(cur.events || [])].slice(0, 8) }; last = 'Hədiyyə verildi'; render(); loadLog(); }
+    catch(er) { e.target.disabled = false; $('#fmsg').textContent = ERR[er.error] || 'Alınmadı'; } };
+  const ud = $('#undo'); if (ud) ud.onclick = async () => {
+    try { const d = await api('staff/undo', { id: cur.id }); cur = { ...d, events: cur.events }; last = ''; render(); loadLog(); find(cur.id); }
+    catch(er) { $('#fmsg').textContent = ERR[er.error] || 'Alınmadı'; } };
+}
+async function loadLog(){
+  try { const d = await api('staff/today'); $('#cnt').textContent = d.cards + ' kart';
+    $('#log').innerHTML = d.events.length ? d.events.map(e => `<div><span>${tm(e.at)}</span><span>${esc(e.name)}</span><em>${e.kind === 'stamp' ? '+' + e.n + ' möhür' : e.kind === 'redeem' ? 'hədiyyə' : '−' + e.n + ' geri'}</em></div>`).join('') : '<p class="lead">Hələ möhür vurulmayıb.</p>'; } catch(e) {}
+}
+show(!!tok);
+</script>
+</body>
+</html>

@@ -48,6 +48,7 @@
       a.forEach(function (y, i) { L.push((i + 1) + '. ' + y.n + (y.l ? ' ' + y.l : '') + ' × ' + y.q + ' = ' + FC.money(y.q * y.p)) });
       L.push('', FC.t.total + ': ' + FC.money(FC.cart.total()), '', FC.t.name + ': ' + f.get('n'), FC.t.phone + ': ' + f.get('p'));
       if (f.get('a')) L.push(FC.t.addr + ': ' + f.get('a')); if (f.get('m')) L.push(FC.t.note + ': ' + f.get('m'));
+      if (FC.clubLine && FC.clubLine()) L.push('', FC.clubLine());
       window.open('https://wa.me/' + FC.wa + '?text=' + encodeURIComponent(L.join('\n')), '_blank', 'noopener');
     });
   }

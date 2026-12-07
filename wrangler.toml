@@ -1,0 +1,16 @@
+# Sayt (site/) + Fine Cup Club API (/api/*) + işçi səhifəsi (/kassa/) bir Worker-də.
+# Deploy: node src/build.mjs && npx wrangler deploy   (hesab tonubyoutreach)
+# Sirlər: STAFF_PIN (kassa PIN-i), SECRET (≥32 simvol) → npx wrangler secret put ...
+name = "finecup"
+main = "worker/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./site"
+binding = "ASSETS"
+not_found_handling = "404-page"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "finecup-loyalty"
+database_id = "00000000-0000-0000-0000-000000000000" # deploy-dan əvvəl: npx wrangler d1 create finecup-loyalty → id-ni bura yaz

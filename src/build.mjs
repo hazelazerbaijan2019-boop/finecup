@@ -14,7 +14,7 @@ const out = 'site';
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync('src/static', out, { recursive: true });
 fs.cpSync('media', out + '/media', { recursive: true });
-const ver = crypto.createHash('md5').update(['css/site.css', 'js/core.js', 'js/home.js', 'js/shop.js'].map(f => fs.readFileSync('src/static/assets/' + f)).join('')).digest('hex').slice(0, 8);
+const ver = crypto.createHash('md5').update(['css/site.css', 'js/core.js', 'js/home.js', 'js/shop.js', 'js/club.js'].map(f => fs.readFileSync('src/static/assets/' + f)).join('')).digest('hex').slice(0, 8);
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const li = { az: 0, en: 1, ru: 2 };
@@ -55,9 +55,9 @@ function chrome(t, lang, p, cls) {
   const langs = LANGS.map(l => `<a href="${T[l].base}${p}"${l === lang ? ' aria-current="true"' : ''} lang="${l}">${l.toUpperCase()}</a>`).join('');
   const header = `<header class="hd" id="hd"><a class="hd-logo" href="${u('/')}" aria-label="Fine Cup"><span class="mark"></span><span class="wm" lang="en">Fine Cup</span></a>
 <nav class="hd-nav" aria-label="${esc(t.nav.menu)}">${nav.map(n => `<a href="${n[0]}">${n[1]}</a>`).join('')}</nav>
-<div class="hd-r"><div class="lang">${langs}</div><a class="hd-cart" href="${u('/sebet/')}" aria-label="${esc(t.nav.cart)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><b id="cc" hidden>0</b></a>
+<div class="hd-r"><div class="lang">${langs}</div><a class="hd-club" href="${u('/klub/')}" aria-label="Fine Cup Club"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2 2"/></svg><b id="clb" hidden></b></a><a class="hd-cart" href="${u('/sebet/')}" aria-label="${esc(t.nav.cart)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><b id="cc" hidden>0</b></a>
 <button class="hd-burger" id="burger" aria-label="${esc(t.nav.menu)}" aria-expanded="false"><i></i><i></i></button></div></header>
-<div class="mnav" id="mnav" hidden><nav>${nav.map(n => `<a href="${n[0]}">${n[1]}</a>`).join('')}<a href="${u('/sebet/')}">${t.nav.cart}</a></nav><div class="lang">${langs}</div><a class="mnav-tel" href="tel:${SITE.tel}">${SITE.phone}</a></div>`;
+<div class="mnav" id="mnav" hidden><nav>${nav.map(n => `<a href="${n[0]}">${n[1]}</a>`).join('')}<a href="${u('/sebet/')}">${t.nav.cart}</a><a href="${u('/klub/')}" lang="en">Fine Cup Club</a></nav><div class="lang">${langs}</div><a class="mnav-tel" href="tel:${SITE.tel}">${SITE.phone}</a></div>`;
   const footer = `<footer class="ft"><div class="wrap ft-in">
 <div class="ft-seal" aria-hidden="true"><span class="mark"></span></div>
 <div class="ft-a"><p class="ft-tag">${t.foot.tag}</p><a class="ft-tel" href="tel:${SITE.tel}">${SITE.phone}</a><a class="ft-mail" href="mailto:${SITE.email}">${SITE.email}</a></div>
@@ -73,7 +73,7 @@ function page(t, lang, p, { title, desc, body, cls = '', js = [], meta }) {
   const html = `${head(t, lang, p, title, desc || t.desc, meta)}<body class="${cls}"><a class="skip" href="#main">${t.skip}</a>${c.header}<main id="main" tabindex="-1">${body}</main>${c.footer}
 <div class="toast" id="toast" role="status" hidden></div>
 <script>window.FC=${JSON.stringify(c.fc)}</script>
-${['vendor/lenis.js', 'js/core.js', ...js].map(f => `<script src="/assets/${f}${f.startsWith('vendor') ? '' : '?v=' + ver}" defer></script>`).join('')}</body></html>`;
+${['vendor/lenis.js', 'js/core.js', 'js/club.js', ...js].map(f => `<script src="/assets/${f}${f.startsWith('vendor') ? '' : '?v=' + ver}" defer></script>`).join('')}</body></html>`;
   const f = path.join(out, t.base, p, 'index.html'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html);
 }
 
@@ -195,8 +195,13 @@ function cart(t, lang) {
   const c = t.cart;
   const body = `<section class="cartp"><div class="wrap"><header class="pg-head"><h1>${c.h1}</h1></header><div class="cart-in" id="cart"><div class="cart-l" id="cl"></div>
 <form class="cart-f" id="cf" hidden><label>${c.name}<input name="n" autocomplete="name" required></label><label>${c.phone}<input name="p" type="tel" autocomplete="tel" required></label><label>${c.addr}<input name="a" autocomplete="street-address"></label><label>${c.note}<textarea name="m" rows="2"></textarea></label>
-<p class="tot"><span>${c.total}</span><b id="ct"></b></p><button class="btn btn-red" type="submit">${c.send}</button><p class="fine">${c.info}</p></form></div></div></section>`;
+<div id="cclub"></div><p class="tot"><span>${c.total}</span><b id="ct"></b></p><button class="btn btn-red" type="submit">${c.send}</button><p class="fine">${c.info}</p></form></div></div></section>`;
   page(t, lang, '/sebet/', { title: `${c.title} — Fine Cup`, cls: 'inner', body, js: ['js/shop.js'], meta: { noindex: true } });
+}
+const CLUBK = { az: 'Loyallıq kartı', en: 'Loyalty card', ru: 'Карта лояльности' };
+function club(t, lang) {
+  const body = `<section class="clubp"><div class="wrap"><header class="pg-head"><p class="kick">${CLUBK[lang]}</p><h1 lang="en">Fine Cup Club</h1></header><div id="club" class="club" aria-live="polite"></div></div></section>`;
+  page(t, lang, '/klub/', { title: `Fine Cup Club — ${CLUBK[lang]}`, cls: 'inner', body, meta: { noindex: true } });
 }
 function about(t, lang) {
   const a = t.about, u = x => t.base + x;
@@ -219,7 +224,7 @@ function biznes(t, lang) {
 
 for (const lang of LANGS) {
   const t = T[lang];
-  home(t, lang); shop(t, lang); cart(t, lang); about(t, lang); biznes(t, lang);
+  home(t, lang); shop(t, lang); cart(t, lang); club(t, lang); about(t, lang); biznes(t, lang);
   for (const g of P) product(g, t, lang);
 }
 { const t = T.az, c = chrome(t, 'az', '/', 'inner');
