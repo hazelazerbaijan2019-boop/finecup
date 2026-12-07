@@ -15,6 +15,7 @@ const footerLinks = {
     { label: 'Haqqımızda', href: '/haqqimizda' },
     { label: 'B2B / HoReCa', href: '/b2b' },
     { label: 'Bloq', href: '/blog' },
+    { label: 'Fine Cup Club', href: '/klub' },
     { label: 'Əlaqə', href: '/elaqe' },
   ],
 }

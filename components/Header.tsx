@@ -5,8 +5,9 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useCart } from '@/lib/cart'
+import { useLoyalty, LOY_N } from '@/lib/loyalty'
 import { useLang, type Lang } from '@/lib/lang'
-import { ShoppingBag, List, X } from '@phosphor-icons/react'
+import { ShoppingBag, List, X, Stamp } from '@phosphor-icons/react'
 import { categories } from '@/lib/products'
 
 const navLinkDefs = [
@@ -18,6 +19,7 @@ const navLinkDefs = [
 
 export default function Header() {
   const { itemCount, openCart } = useCart()
+  const club = useLoyalty()
   const { lang, setLang, t } = useLang()
   const pathname = usePathname()
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -207,6 +209,24 @@ export default function Header() {
 
           {/* Right side */}
           <div className="flex items-center gap-2">
+            {/* Fine Cup Club */}
+            <button
+              onClick={club.open}
+              className={`relative p-2.5 transition-colors ${
+                scrolled || !isHeroPage
+                  ? 'text-[var(--espresso)]/70 hover:text-[var(--espresso)]'
+                  : 'text-white hover:text-white/80'
+              }`}
+              aria-label="Fine Cup Club"
+            >
+              <Stamp size={20} weight="regular" />
+              {club.card && (
+                <span className="absolute -top-0.5 -right-1 h-[17px] flex items-center justify-center bg-[var(--tan)] text-[var(--espresso)] text-[9px] font-semibold rounded-full px-1 tabular-nums">
+                  {club.card.rewards ? '🎁' : `${club.card.stamps}/${LOY_N}`}
+                </span>
+              )}
+            </button>
+
             {/* Cart */}
             <button
               onClick={openCart}

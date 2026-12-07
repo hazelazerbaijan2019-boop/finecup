@@ -1,0 +1,14 @@
+# Fine Cup Club: loyallıq API-si + işçi səhifəsi (/kassa)
+name = "finecup-loyalty"
+main = "worker.js"
+compatibility_date = "2026-11-05"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+html_handling = "drop-trailing-slash"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "finecup-loyalty"
+database_id = "62285a89-9d2b-4944-a652-5b1b8b81a78b"

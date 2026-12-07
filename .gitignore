@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# loyallıq: işçi PIN-i və server açarı (repo açıqdır, bunlar heç vaxt commit olunmur)
+loyalty/.staff-pin
+loyalty/.dev.vars
+loyalty/.wrangler/

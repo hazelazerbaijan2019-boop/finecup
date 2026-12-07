@@ -6,6 +6,7 @@ import ClientProviders from '@/components/ClientProviders'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import CartSidebar from '@/components/CartSidebar'
+import LoyaltySheet from '@/components/LoyaltySheet'
 import Loader from '@/components/Loader'
 import Cursor from '@/components/Cursor'
 import ScrollProgress from '@/components/ScrollProgress'
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Cursor />
           <Header />
           <CartSidebar />
+          <LoyaltySheet />
           <div className="h-[108px] lg:h-[116px]" aria-hidden="true" />
           {children}
           <Footer />

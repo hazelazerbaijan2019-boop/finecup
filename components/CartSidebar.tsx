@@ -3,10 +3,12 @@
 import { useEffect } from 'react'
 import Image from 'next/image'
 import { useCart } from '@/lib/cart'
+import { useLoyalty, cardCode } from '@/lib/loyalty'
 import { X, Minus, Plus, ShoppingBag } from '@phosphor-icons/react'
 
 export default function CartSidebar() {
   const { items, isOpen, total, closeCart, removeItem, updateQty } = useCart()
+  const club = useLoyalty()
 
   useEffect(() => {
     if (isOpen) {
@@ -122,7 +124,8 @@ export default function CartSidebar() {
               href={`https://wa.me/994552295522?text=${encodeURIComponent(
                 'Salam! Aşağıdakı məhsulları sifariş etmək istəyirəm:\n\n' +
                 items.map(i => `• ${i.productName} — ${i.variantSize} × ${i.quantity} = ${(i.price * i.quantity).toFixed(2)} ₼`).join('\n') +
-                `\n\nCəmi: ${total.toFixed(2)} ₼`
+                `\n\nCəmi: ${total.toFixed(2)} ₼` +
+                (club.card ? `\n\nFine Cup Club kartı: ${cardCode(club.card.id)} (${club.card.name})` : '')
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -134,6 +137,19 @@ export default function CartSidebar() {
               </svg>
               WhatsApp ilə sifariş
             </a>
+            {club.card ? (
+              <p className="text-[0.7rem] text-center" style={{ color: 'var(--olive)' }}>
+                Fine Cup Club kartınız ({cardCode(club.card.id)}) sifarişə əlavə olunacaq · {club.card.stamps}/6 möhür
+              </p>
+            ) : (
+              <button
+                onClick={() => { closeCart(); club.open() }}
+                className="w-full text-[0.72rem] py-2 border transition-colors"
+                style={{ borderColor: 'var(--cream-dark)', color: 'var(--olive)' }}
+              >
+                Fine Cup Club-a qoşulun — hər sifariş 1 möhür, 7-ci sifariş hədiyyəli
+              </button>
+            )}
             <button
               onClick={closeCart}
               className="w-full text-[0.75rem] py-1 transition-colors"
